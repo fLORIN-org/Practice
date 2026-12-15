@@ -179,18 +179,30 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_sgp6g"]
-radius = 45.0
-height = 100.0
+radius = 14.0
+height = 32.0
+
+[sub_resource type="RectangleShape2D" id="WallHorizontal"]
+size = Vector2(352, 24)
+
+[sub_resource type="RectangleShape2D" id="WallVertical"]
+size = Vector2(24, 592)
+
+[sub_resource type="RectangleShape2D" id="ChestShape"]
+size = Vector2(48, 32)
 
 [node name="Main" type="Node2D" unique_id=2094082840]
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=228451175]
 position = Vector2(240, 360)
+collision_layer = 2
+collision_mask = 5
+motion_mode = 1
 script = ExtResource("1_o5qli")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1804356092]
 texture_filter = 1
-scale = Vector2(4, 4)
+scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_sgp6g")
 animation = &"idle"
 
@@ -204,3 +216,63 @@ limit_top = 0
 limit_right = 480
 limit_bottom = 720
 position_smoothing_enabled = true
+
+[node name="NorthWall" type="StaticBody2D" parent="."]
+position = Vector2(240, 64)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NorthWall"]
+shape = SubResource("WallHorizontal")
+
+[node name="Visual" type="Polygon2D" parent="NorthWall"]
+color = Color(0.28, 0.32, 0.39, 1)
+polygon = PackedVector2Array(-176, -12, 176, -12, 176, 12, -176, 12)
+
+[node name="SouthWall" type="StaticBody2D" parent="."]
+position = Vector2(240, 656)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SouthWall"]
+shape = SubResource("WallHorizontal")
+
+[node name="Visual" type="Polygon2D" parent="SouthWall"]
+color = Color(0.28, 0.32, 0.39, 1)
+polygon = PackedVector2Array(-176, -12, 176, -12, 176, 12, -176, 12)
+
+[node name="WestWall" type="StaticBody2D" parent="."]
+position = Vector2(64, 360)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WestWall"]
+shape = SubResource("WallVertical")
+
+[node name="Visual" type="Polygon2D" parent="WestWall"]
+color = Color(0.28, 0.32, 0.39, 1)
+polygon = PackedVector2Array(-12, -296, 12, -296, 12, 296, -12, 296)
+
+[node name="EastWall" type="StaticBody2D" parent="."]
+position = Vector2(416, 360)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EastWall"]
+shape = SubResource("WallVertical")
+
+[node name="Visual" type="Polygon2D" parent="EastWall"]
+color = Color(0.28, 0.32, 0.39, 1)
+polygon = PackedVector2Array(-12, -296, 12, -296, 12, 296, -12, 296)
+
+[node name="Chest" type="StaticBody2D" parent="."]
+position = Vector2(160, 240)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Chest"]
+shape = SubResource("ChestShape")
+
+[node name="Visual" type="Polygon2D" parent="Chest"]
+color = Color(0.62, 0.36, 0.15, 1)
+polygon = PackedVector2Array(-24, -16, 24, -16, 24, 16, -24, 16)
