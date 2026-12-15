@@ -64,6 +64,20 @@ public partial class Player : CharacterBody2D
 		if (BoostRemaining > 0) { BoostRemaining = System.Math.Max(0, BoostRemaining - delta); UpdateStats(); }
 		Velocity = direction * (Speed + (BoostRemaining > 0 ? 50f : 0f));
 		MoveAndSlide();
+		
+		
+for (int i = 0; i < GetSlideCollisionCount(); i++)
+{
+	var collision = GetSlideCollision(i);
+
+	if (collision.GetCollider() is RigidBody2D crate)
+	{
+		crate.ApplyCentralForce(
+			-collision.GetNormal() * 500f
+		);
+	}
+}
+
 
 		// Ограничение движения
 		Position = new Vector2(
