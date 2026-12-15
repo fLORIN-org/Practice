@@ -7,8 +7,9 @@ public partial class Hud : Control {
  GetNode<Button>("CanvasLayer/Pause").Pressed+=Toggle;
  }
  private void Refresh(){
- GetNode<ProgressBar>("CanvasLayer/HP").Value=p.Health;
- GetNode<ProgressBar>("CanvasLayer/Shield").Value=p.Shield;
+ GetNode<TextureProgressBar>("CanvasLayer/HP").Value = p.Health;
+ GetNode<TextureProgressBar>("CanvasLayer/Shield").Value = p.Shield;
+
  GetNode<Label>("CanvasLayer/Stats").Text=$"HP {p.Health} | Shield {p.Shield} | Coins {p.Coins} | Score {p.Score}\nSpeed: {p.BoostRemaining:F1}s | Power: {p.Power}";
  }
  public override void _Input(InputEvent e){if(e is InputEventKey k && k.Pressed && !k.Echo && k.Keycode==Key.Escape){Toggle();GetViewport().SetInputAsHandled();}}

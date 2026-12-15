@@ -80,10 +80,7 @@ for (int i = 0; i < GetSlideCollisionCount(); i++)
 
 
 		// Ограничение движения
-		Position = new Vector2(
-			Mathf.Clamp(Position.X, 64f, 416f),
-			Mathf.Clamp(Position.Y, 64f, 656f)
-		);
+	
 
 		// Анимация движения
 		if (direction != Vector2.Zero)
