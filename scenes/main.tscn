@@ -4,6 +4,14 @@
 [ext_resource type="Texture2D" uid="uid://cvs0ft4460g1y" path="res://assets/player/Idle (32x32).png" id="2_sugp2"]
 [ext_resource type="Texture2D" uid="uid://pni2tlpk86wp" path="res://assets/player/Run (32x32).png" id="3_jyhfs"]
 
+[ext_resource type="Script" path="res://scenes/Main.cs" id="main"]
+[ext_resource type="Script" path="res://scenes/Spikes.cs" id="trap"]
+[ext_resource type="Script" path="res://scenes/EnemyStanding.cs" id="enemy"]
+[ext_resource type="Script" path="res://scenes/EnemyPatrol.cs" id="patrol"]
+[ext_resource type="Script" path="res://scenes/PickupItem.cs" id="pickup"]
+[ext_resource type="Script" path="res://scenes/Crate.cs" id="crate"]
+[ext_resource type="PackedScene" path="res://scenes/UI.tscn" id="ui"]
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_tbgi4"]
 atlas = ExtResource("2_sugp2")
 region = Rect2(0, 0, 32, 32)
@@ -191,7 +199,27 @@ size = Vector2(24, 592)
 [sub_resource type="RectangleShape2D" id="ChestShape"]
 size = Vector2(48, 32)
 
+[sub_resource type="RectangleShape2D" id="TrapShape"]
+size = Vector2(40, 30)
+
+[sub_resource type="RectangleShape2D" id="EnemyShape"]
+size = Vector2(24, 24)
+
+[sub_resource type="RectangleShape2D" id="ItemShape"]
+size = Vector2(18, 18)
+
+[sub_resource type="RectangleShape2D" id="CrateShape"]
+size = Vector2(30, 30)
+
+[sub_resource type="CircleShape2D" id="AttackShape"]
+radius = 38.0
+
+[sub_resource type="Curve2D" id="PatrolCurve"]
+_data = {"points": PackedVector2Array(0,0,0,0,0,0,0,0,0,0,100,0)}
+point_count = 2
+
 [node name="Main" type="Node2D" unique_id=2094082840]
+script = ExtResource("main")
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=228451175]
 position = Vector2(240, 360)
@@ -276,3 +304,208 @@ shape = SubResource("ChestShape")
 [node name="Visual" type="Polygon2D" parent="Chest"]
 color = Color(0.62, 0.36, 0.15, 1)
 polygon = PackedVector2Array(-24, -16, 24, -16, 24, 16, -24, 16)
+
+[node name="Spikes" type="Area2D" parent="."]
+position = Vector2(310, 240)
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("trap")
+Damage = 20
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Spikes"]
+shape = SubResource("TrapShape")
+[node name="Visual" type="Polygon2D" parent="Spikes"]
+color = Color(0.85,0.2,0.2,1)
+polygon = PackedVector2Array(-24,-18,24,-18,24,18,-24,18)
+
+[node name="Acid" type="Area2D" parent="."]
+position = Vector2(160, 490)
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("trap")
+Damage = 5
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Acid"]
+shape = SubResource("TrapShape")
+[node name="Visual" type="Polygon2D" parent="Acid"]
+color = Color(0.2,0.8,0.25,1)
+polygon = PackedVector2Array(-24,-18,24,-18,24,18,-24,18)
+
+[node name="Cyclops" type="CharacterBody2D" parent="."]
+position = Vector2(330, 440)
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("enemy")
+motion_mode = 1
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cyclops"]
+shape = SubResource("EnemyShape")
+[node name="Visual" type="Polygon2D" parent="Cyclops"]
+color = Color(0.8,0.2,0.35,1)
+polygon = PackedVector2Array(-14,-14,14,-14,14,14,-14,14)
+[node name="AttackZone" type="Area2D" parent="Cyclops"]
+collision_layer = 0
+collision_mask = 2
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cyclops/AttackZone"]
+shape = SubResource("AttackShape")
+
+[node name="Cyclops2" type="CharacterBody2D" parent="."]
+position = Vector2(140, 150)
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("enemy")
+motion_mode = 1
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cyclops2"]
+shape = SubResource("EnemyShape")
+[node name="Visual" type="Polygon2D" parent="Cyclops2"]
+color = Color(0.8,0.2,0.35,1)
+polygon = PackedVector2Array(-14,-14,14,-14,14,14,-14,14)
+[node name="AttackZone" type="Area2D" parent="Cyclops2"]
+collision_layer = 0
+collision_mask = 2
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cyclops2/AttackZone"]
+shape = SubResource("AttackShape")
+[node name="EnemyPath1" type="Path2D" parent="."]
+position = Vector2(130,570)
+curve = SubResource("PatrolCurve")
+[node name="EnemyPatrol" type="PathFollow2D" parent="EnemyPath1"]
+rotates = false
+loop = false
+script = ExtResource("patrol")
+
+[node name="Enemy" type="CharacterBody2D" parent="EnemyPath1/EnemyPatrol"]
+position = Vector2(0, 0)
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("enemy")
+motion_mode = 1
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyPath1/EnemyPatrol/Enemy"]
+shape = SubResource("EnemyShape")
+[node name="Visual" type="Polygon2D" parent="EnemyPath1/EnemyPatrol/Enemy"]
+color = Color(0.8,0.2,0.35,1)
+polygon = PackedVector2Array(-14,-14,14,-14,14,14,-14,14)
+[node name="AttackZone" type="Area2D" parent="EnemyPath1/EnemyPatrol/Enemy"]
+collision_layer = 0
+collision_mask = 2
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyPath1/EnemyPatrol/Enemy/AttackZone"]
+shape = SubResource("AttackShape")
+[node name="EnemyPath2" type="Path2D" parent="."]
+position = Vector2(230,150)
+curve = SubResource("PatrolCurve")
+[node name="EnemyPatrol" type="PathFollow2D" parent="EnemyPath2"]
+rotates = false
+loop = false
+script = ExtResource("patrol")
+
+[node name="Enemy" type="CharacterBody2D" parent="EnemyPath2/EnemyPatrol"]
+position = Vector2(0, 0)
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("enemy")
+motion_mode = 1
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyPath2/EnemyPatrol/Enemy"]
+shape = SubResource("EnemyShape")
+[node name="Visual" type="Polygon2D" parent="EnemyPath2/EnemyPatrol/Enemy"]
+color = Color(0.8,0.2,0.35,1)
+polygon = PackedVector2Array(-14,-14,14,-14,14,14,-14,14)
+[node name="AttackZone" type="Area2D" parent="EnemyPath2/EnemyPatrol/Enemy"]
+collision_layer = 0
+collision_mask = 2
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyPath2/EnemyPatrol/Enemy/AttackZone"]
+shape = SubResource("AttackShape")
+
+[node name="Crate" type="RigidBody2D" parent="."]
+position = Vector2(300, 340)
+collision_layer = 1
+collision_mask = 7
+script = ExtResource("crate")
+gravity_scale = 0.0
+linear_damp = 3.0
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Crate"]
+shape = SubResource("CrateShape")
+[node name="Visual" type="Polygon2D" parent="Crate"]
+color = Color(0.6,0.4,0.2,1)
+polygon = PackedVector2Array(-15,-15,15,-15,15,15,-15,15)
+[node name="Coins" type="Node2D" parent="."]
+
+[node name="Coin1" type="Area2D" parent="Coins"]
+position = Vector2(110, 340)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("pickup")
+ItemType = "coin"
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Coins/Coin1"]
+shape = SubResource("ItemShape")
+[node name="Visual" type="Polygon2D" parent="Coins/Coin1"]
+color = Color(1,0.8,0.1,1)
+polygon = PackedVector2Array(-10,-10,10,-10,10,10,-10,10)
+
+[node name="Coin2" type="Area2D" parent="Coins"]
+position = Vector2(360, 540)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("pickup")
+ItemType = "coin"
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Coins/Coin2"]
+shape = SubResource("ItemShape")
+[node name="Visual" type="Polygon2D" parent="Coins/Coin2"]
+color = Color(1,0.8,0.1,1)
+polygon = PackedVector2Array(-10,-10,10,-10,10,10,-10,10)
+
+[node name="Coin3" type="Area2D" parent="Coins"]
+position = Vector2(240, 460)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("pickup")
+ItemType = "coin"
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Coins/Coin3"]
+shape = SubResource("ItemShape")
+[node name="Visual" type="Polygon2D" parent="Coins/Coin3"]
+color = Color(1,0.8,0.1,1)
+polygon = PackedVector2Array(-10,-10,10,-10,10,10,-10,10)
+
+[node name="Health" type="Area2D" parent="Coins"]
+position = Vector2(110, 420)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("pickup")
+ItemType = "health"
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Coins/Health"]
+shape = SubResource("ItemShape")
+[node name="Visual" type="Polygon2D" parent="Coins/Health"]
+color = Color(1,0.3,0.5,1)
+polygon = PackedVector2Array(-10,-10,10,-10,10,10,-10,10)
+
+[node name="Shield" type="Area2D" parent="Coins"]
+position = Vector2(360, 300)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("pickup")
+ItemType = "shield"
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Coins/Shield"]
+shape = SubResource("ItemShape")
+[node name="Visual" type="Polygon2D" parent="Coins/Shield"]
+color = Color(0.2,0.6,1,1)
+polygon = PackedVector2Array(-10,-10,10,-10,10,10,-10,10)
+
+[node name="Speed" type="Area2D" parent="Coins"]
+position = Vector2(240, 290)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("pickup")
+ItemType = "speed"
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Coins/Speed"]
+shape = SubResource("ItemShape")
+[node name="Visual" type="Polygon2D" parent="Coins/Speed"]
+color = Color(0.3,1,0.8,1)
+polygon = PackedVector2Array(-10,-10,10,-10,10,10,-10,10)
+
+[node name="Power" type="Area2D" parent="Coins"]
+position = Vector2(300, 600)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("pickup")
+ItemType = "power"
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Coins/Power"]
+shape = SubResource("ItemShape")
+[node name="Visual" type="Polygon2D" parent="Coins/Power"]
+color = Color(0.8,0.4,1,1)
+polygon = PackedVector2Array(-10,-10,10,-10,10,10,-10,10)
+[node name="UI" parent="." instance=ExtResource("ui")]
