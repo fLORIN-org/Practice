@@ -1,31 +1,34 @@
-# Day 03 — Paper2D Platformer
+# День 3 — 2D-платформер на Unreal Engine и Paper2D
 
-## Environment
+## Среда разработки
+
 - Unreal Engine 5.9.0
 - Visual Studio Community 2026
-- MSVC 14.50
-- C++ and Paper2D
+- Компилятор MSVC 14.50
+- Язык C++, плагин Paper2D
 
-## Controls
-- A/D or Left/Right — movement
-- Space — jump
-- Gamepad Left Stick — movement (dead zone 0.2)
-- Gamepad A — jump
+## Управление
 
-## Features
-- Orthographic camera: OrthoWidth = 2048
-- Pixels Per Unit: 1.0
-- Idle, Run and Jump flipbooks
-- Coyote Time: 0.12 seconds
-- Enhanced Input
-- Health component
-- Three collectible coins
-- One patrolling enemy
-- Three-screen level with two platforms
-- UObject reflection, NewObject and SpawnActor
+- A/D или стрелки влево/вправо — движение.
+- Пробел — прыжок.
+- Левый стик геймпада — движение (мёртвая зона 0,2).
+- Кнопка A на геймпаде — прыжок.
 
-## Testing
-C++ build successful.
-Keyboard movement, jumping, animations,
-coin collection and enemy patrol tested.
-Gamepad and coyote timing require separate testing.
+## Реализованные возможности
+
+- Ортографическая камера: `OrthoWidth = 2048`.
+- Количество пикселей на единицу Unreal (PPU): 1,0.
+- Анимации покоя, бега и прыжка (Idle, Run, Jump).
+- Возможность прыжка в течение 0,12 секунды после схода с платформы (Coyote Time).
+- Управление через Enhanced Input.
+- Компонент здоровья.
+- Три собираемые монеты.
+- Один патрулирующий противник.
+- Уровень длиной примерно в три экрана с двумя платформами.
+- Рефлексия UObject, создание объектов через `NewObject` и акторов через `SpawnActor`.
+
+## Проверка работоспособности
+
+Компиляция C++ выполнена успешно. Проверены движение с клавиатуры, прыжки, анимации, сбор монет и патрулирование противника.
+
+Управление геймпадом и точное время Coyote Time требуют отдельной проверки.
