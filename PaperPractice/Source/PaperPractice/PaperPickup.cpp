@@ -1,6 +1,7 @@
 #include "PaperPickup.h"
 #include "PaperHero.h"
 #include "HealthComponent.h"
+#include "TimerManager.h"
 #include "Components/SphereComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
@@ -55,6 +56,16 @@ void APaperPickup::NotifyActorBeginOverlap(AActor* OtherActor)
         if (!Hero->Health->IsAlive()) return;
         bCollected = true;
         Hero->AddCoins(ScoreValue);
-        Destroy();
+        SetActorHiddenInGame(true);
+        SetActorEnableCollision(false);
+        FTimerHandle RespawnTimer;
+        GetWorldTimerManager().SetTimer(RespawnTimer, this, &APaperPickup::Reactivate, RespawnSeconds, false);
     }
+}
+
+void APaperPickup::Reactivate()
+{
+    bCollected = false;
+    SetActorHiddenInGame(false);
+    SetActorEnableCollision(true);
 }

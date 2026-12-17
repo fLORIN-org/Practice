@@ -39,6 +39,7 @@ protected:
     UPROPERTY(EditDefaultsOnly, Category="Anim") TObjectPtr<UPaperFlipbook> JumpFlipbook;
     UPROPERTY(EditDefaultsOnly, Category="Anim") TObjectPtr<UPaperFlipbook> FallFlipbook;
     UPROPERTY(EditDefaultsOnly, Category="Anim") TObjectPtr<UPaperFlipbook> DeathFlipbook;
+    UPROPERTY(EditDefaultsOnly, Category="Anim") TObjectPtr<UPaperFlipbook> AttackFlipbook;
     UPROPERTY(EditDefaultsOnly, Category="Input") TObjectPtr<UInputAction> MoveAction;
     UPROPERTY(EditDefaultsOnly, Category="Input") TObjectPtr<UInputAction> JumpAction;
     UPROPERTY(EditDefaultsOnly, Category="Input") TObjectPtr<UInputMappingContext> DefaultContext;
@@ -53,6 +54,10 @@ private:
     void MoveHorizontal(const FInputActionValue& Value);
     void StartJump();
     void EndJump();
+    void Attack();
+    void RestartLevel();
+    float NextAttackTime = 0.f;
+    float AttackEndTime = 0.f;
     void UpdateAnimation();
     UFUNCTION() void HandleDied(AActor* DeadActor);
     float LastGrounded = -100.f;

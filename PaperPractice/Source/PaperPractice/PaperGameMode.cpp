@@ -27,5 +27,6 @@ void APaperGameMode::StartPlay()
             GetWorld()->SpawnActor<APaperPickup>(PickupClass, Position, FRotator::ZeroRotator, Params);
     }
     if (EnemyClass && !TActorIterator<APaperEnemy>(GetWorld()))
-        GetWorld()->SpawnActor<APaperEnemy>(EnemyClass, FVector(3600,0,100), FRotator::ZeroRotator, Params);
+        for (float X : {3000.f, 3400.f, 3800.f, 4200.f, 4600.f})
+            GetWorld()->SpawnActor<APaperEnemy>(EnemyClass, FVector(X,0,100), FRotator::ZeroRotator, Params);
 }

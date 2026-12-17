@@ -22,7 +22,9 @@ protected:
     UPROPERTY(VisibleAnywhere, Category="Pickup") TObjectPtr<UStaticMeshComponent> PreviewMesh;
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Pickup") TObjectPtr<UPaperSprite> SpriteAsset;
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Pickup", meta=(ClampMin="1")) int32 ScoreValue = 1;
+    UPROPERTY(EditAnywhere, Category="Pickup", meta=(ClampMin="1")) float RespawnSeconds = 12.f;
 private:
+    void Reactivate();
     void RefreshVisual();
     bool bCollected = false;
 };

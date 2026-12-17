@@ -6,6 +6,9 @@ public partial class Player : CharacterBody2D
 	[Export] public float Speed = 200.0f;
 
 	private AnimatedSprite2D sprite;
+	private AudioStreamPlayer stepSound, attackSound, hurtSound;
+	private double stepCooldown, attackCooldown;
+	private bool attackHeld;
 	[Export] public int MaxHealth { get; set; } = 100;
 	public int Health { get; private set; }
 	private double invulnerability;
@@ -25,6 +28,7 @@ public partial class Player : CharacterBody2D
 	public void TakeDamage(int amount)
 	{
 		if (dead || invulnerability > 0 || amount <= 0) return;
+		hurtSound?.Play();
 		int absorbed = Mathf.Min(Shield, amount);
 		Shield -= absorbed;
 		Health = Mathf.Max(0, Health - (amount - absorbed));
@@ -47,6 +51,9 @@ public partial class Player : CharacterBody2D
 		AddToGroup("player");
 		sprite = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
 		sprite.Play("idle");
+		stepSound = PracticeAudio.AddPlayer(this, "StepSound", "step", -15);
+		attackSound = PracticeAudio.AddPlayer(this, "AttackSound", "attack", -9);
+		hurtSound = PracticeAudio.AddPlayer(this, "HurtSound", "hurt", -10);
 	}
 
 	public override void _PhysicsProcess(double delta)
@@ -64,6 +71,16 @@ public partial class Player : CharacterBody2D
 		if (BoostRemaining > 0) { BoostRemaining = System.Math.Max(0, BoostRemaining - delta); UpdateStats(); }
 		Velocity = direction * (Speed + (BoostRemaining > 0 ? 50f : 0f));
 		MoveAndSlide();
+		stepCooldown = System.Math.Max(0, stepCooldown - delta);
+		attackCooldown = System.Math.Max(0, attackCooldown - delta);
+		if (GetRealVelocity().Length() > 5 && stepCooldown <= 0)
+		{
+			stepSound.Play();
+			stepCooldown = 0.32;
+		}
+		bool pressed = Input.IsPhysicalKeyPressed(Key.Space);
+		if (pressed && !attackHeld && attackCooldown <= 0) Attack();
+		attackHeld = pressed;
 		
 		
 for (int i = 0; i < GetSlideCollisionCount(); i++)
@@ -94,5 +111,17 @@ for (int i = 0; i < GetSlideCollisionCount(); i++)
 		{
 			sprite.Play("idle");
 		}
+	}
+	private void Attack()
+	{
+		attackCooldown = 0.35;
+		attackSound.Play();
+		var tween = CreateTween();
+		Vector2 original = sprite.Scale;
+		tween.TweenProperty(sprite, "scale", original * 1.15f, 0.08);
+		tween.TweenProperty(sprite, "scale", original, 0.12);
+		foreach (Node node in GetTree().GetNodesInGroup("damageable_enemies"))
+			if (node is EnemyStanding enemy && GlobalPosition.DistanceTo(enemy.GlobalPosition) <= 48f)
+				enemy.TakeHit(1 + Power);
 	}
 }

@@ -1,5 +1,10 @@
 #include "PaperHero.h"
 #include "HealthComponent.h"
+#include "PaperEnemy.h"
+#include "EngineUtils.h"
+#include "Components/InputComponent.h"
+#include "Kismet/GameplayStatics.h"
+#include "TimerManager.h"
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Engine/LocalPlayer.h"
@@ -114,6 +119,8 @@ void APaperHero::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent
 {
     Super::SetupPlayerInputComponent(PlayerInputComponent);
     EnsureInput();
+    PlayerInputComponent->BindKey(EKeys::J, IE_Pressed, this, &APaperHero::Attack);
+    PlayerInputComponent->BindKey(EKeys::Gamepad_FaceButton_Left, IE_Pressed, this, &APaperHero::Attack);
     if (auto* Input = Cast<UEnhancedInputComponent>(PlayerInputComponent))
     {
         Input->BindAction(RuntimeContext ? RuntimeMove.Get() : MoveAction.Get(), ETriggerEvent::Triggered, this, &APaperHero::MoveHorizontal);
@@ -162,6 +169,12 @@ void APaperHero::Landed(const FHitResult& Hit)
 }
 void APaperHero::UpdateAnimation()
 {
+    if (GetWorld()->GetTimeSeconds() < AttackEndTime)
+    {
+        Flipbook->SetSpriteColor(FLinearColor(1.f, 0.8f, 0.35f, 1.f));
+        return;
+    }
+    Flipbook->SetSpriteColor(FLinearColor::White);
     const bool bAir = GetCharacterMovement()->IsFalling();
     UPaperFlipbook* Desired = bAir ? (GetVelocity().Z < 0 && FallFlipbook ? FallFlipbook.Get() : JumpFlipbook.Get())
         : (FMath::Abs(GetVelocity().X) > 10.f ? RunFlipbook.Get() : IdleFlipbook.Get());
@@ -182,6 +195,8 @@ void APaperHero::AddCoins(int32 Amount)
 void APaperHero::HandleDied(AActor* DeadActor)
 {
     bDead = true;
+    FTimerHandle RestartTimer;
+    GetWorldTimerManager().SetTimer(RestartTimer, this, &APaperHero::RestartLevel, 1.5f, false);
     GetCharacterMovement()->DisableMovement();
     if (DeathFlipbook)
     {
@@ -189,4 +204,30 @@ void APaperHero::HandleDied(AActor* DeadActor)
         Flipbook->SetLooping(false);
         Flipbook->PlayFromStart();
     }
+}
+
+void APaperHero::Attack()
+{
+    const float Now = GetWorld()->GetTimeSeconds();
+    if (bDead || Now < NextAttackTime) return;
+    NextAttackTime = Now + 0.35f;
+    AttackEndTime = Now + 0.15f;
+    if (AttackFlipbook)
+    {
+        Flipbook->SetFlipbook(AttackFlipbook);
+        Flipbook->SetLooping(false);
+        Flipbook->PlayFromStart();
+        AttackEndTime = Now + FMath::Max(0.15f, AttackFlipbook->GetTotalDuration());
+    }
+    const float Facing = FMath::Sign(Flipbook->GetRelativeScale3D().X);
+    for (TActorIterator<APaperEnemy> Enemy(GetWorld()); Enemy; ++Enemy)
+    {
+        const FVector Delta = Enemy->GetActorLocation() - GetActorLocation();
+        if (Delta.SizeSquared() <= FMath::Square(170.f) && Delta.X * Facing >= -30.f)
+            Enemy->TakeHit(50.f);
+    }
+}
+void APaperHero::RestartLevel()
+{
+    UGameplayStatics::OpenLevel(this, FName(*UGameplayStatics::GetCurrentLevelName(this)));
 }
