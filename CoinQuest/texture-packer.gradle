@@ -1,0 +1,17 @@
+// Rebuild the atlas from original PNG frames, using LibGDX TexturePacker.
+configurations {
+    coinQuestPacker
+}
+dependencies {
+    coinQuestPacker "com.badlogicgames.gdx:gdx-tools:${rootProject.findProperty('gdxVersion') ?: '1.14.2'}"
+}
+tasks.register('packCoinQuestTextures', JavaExec) {
+    group = 'coinquest'
+    description = 'Pack original PNGs into assets/images/game.atlas'
+    classpath = configurations.coinQuestPacker
+    mainClass = 'com.badlogic.gdx.tools.texturepacker.TexturePacker'
+    args rootProject.file('assets/raw').absolutePath,
+         rootProject.file('assets/images').absolutePath,
+         'game.atlas',
+         rootProject.file('texture-packer.json').absolutePath
+}

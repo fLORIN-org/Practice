@@ -1,0 +1,118 @@
+
+game.png
+size: 512, 512
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+background
+  rotate: false
+  xy: 4, 184
+  size: 480, 270
+  orig: 480, 270
+  offset: 0, 0
+  index: -1
+coin_a
+  rotate: false
+  xy: 4, 148
+  size: 32, 32
+  orig: 32, 32
+  offset: 0, 0
+  index: -1
+coin_b
+  rotate: false
+  xy: 4, 112
+  size: 32, 32
+  orig: 32, 32
+  offset: 0, 0
+  index: -1
+coin_c
+  rotate: false
+  xy: 40, 148
+  size: 32, 32
+  orig: 32, 32
+  offset: 0, 0
+  index: -1
+enemy_a
+  rotate: false
+  xy: 4, 76
+  size: 32, 32
+  orig: 32, 32
+  offset: 0, 0
+  index: -1
+enemy_b
+  rotate: false
+  xy: 40, 112
+  size: 32, 32
+  orig: 32, 32
+  offset: 0, 0
+  index: -1
+player_idle_a
+  rotate: false
+  xy: 76, 148
+  size: 32, 32
+  orig: 32, 32
+  offset: 0, 0
+  index: -1
+player_idle_b
+  rotate: false
+  xy: 4, 40
+  size: 32, 32
+  orig: 32, 32
+  offset: 0, 0
+  index: -1
+player_run_c
+  rotate: false
+  xy: 4, 40
+  size: 32, 32
+  orig: 32, 32
+  offset: 0, 0
+  index: -1
+player_jump
+  rotate: false
+  xy: 40, 76
+  size: 32, 32
+  orig: 32, 32
+  offset: 0, 0
+  index: -1
+player_run_a
+  rotate: false
+  xy: 76, 112
+  size: 32, 32
+  orig: 32, 32
+  offset: 0, 0
+  index: -1
+player_run_b
+  rotate: false
+  xy: 112, 148
+  size: 32, 32
+  orig: 32, 32
+  offset: 0, 0
+  index: -1
+player_run_d
+  rotate: false
+  xy: 4, 4
+  size: 32, 32
+  orig: 32, 32
+  offset: 0, 0
+  index: -1
+soil
+  rotate: false
+  xy: 40, 56
+  size: 32, 16
+  orig: 32, 16
+  offset: 0, 0
+  index: -1
+spark
+  rotate: false
+  xy: 488, 442
+  size: 12, 12
+  orig: 12, 12
+  offset: 0, 0
+  index: -1
+tile
+  rotate: false
+  xy: 76, 92
+  size: 32, 16
+  orig: 32, 16
+  offset: 0, 0
+  index: -1
