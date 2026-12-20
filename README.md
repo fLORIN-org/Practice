@@ -119,3 +119,12 @@
 - Собраны и проверены JAR и Windows EXE.
 
 [Подробнее о проекте CoinQuest](CoinQuest/README.md)
+
+## День 6 — Roblox Studio и Luau
+
+- Создан проект RobloxQuest и 3D-уровень.
+- Реализованы RemoteEvent, смена цвета блоков и серверный кулдаун.
+- Проверен мультиплеер с двумя клиентами.
+- Проект сохранён локально и в Roblox.
+
+[Подробнее о проекте](RobloxQuest/README.md)
