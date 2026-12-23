@@ -38,8 +38,7 @@ Roblox Studio + Luau. Добавлены серверные монеты, leader
 ```text
 Day08 State -> Won
 Day08 State -> Playing
-
-
+```
 
 ## 4. Баланс
 
