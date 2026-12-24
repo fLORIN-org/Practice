@@ -21,3 +21,14 @@
 ## Запуск
 
 Откройте `RobloxQuest.rbxl` в Roblox Studio, включите API Services для DataStore и проверяйте F5/F7 Server & Clients. Публикацию и runtime-результаты внесите в `docs/defense/journal.md`.
+
+## Исправления перед записью видео
+
+- `ProgressServer.server.lua` создаёт `leaderstats` и для уже подключённого игрока.
+- `Hud.client.lua` больше не зависает навсегда, если серверный скрипт запускается позже.
+- `CoinServer.server.lua` расставляет монеты по периметру пола и по маршруту к платформам.
+- `Chaser.server.lua` создаёт охотника, который преследует ближайшего игрока и наносит 15 урона раз в секунду на близкой дистанции.
+
+В Roblox Studio эти файлы должны находиться как обычные `Script` в
+`ServerScriptService` и `LocalScript` в `StarterGui`. После замены остановите
+текущий Playtest и запустите F5 заново.
