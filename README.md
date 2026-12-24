@@ -26,19 +26,19 @@
 Добавлены leaderstats Coins/Score/Time, DataStore-логика, HUD, магазин рывка, уведомления, ColorBlock2 и NPC с PathfindingService. Публикация и F5/F7 требуют проверки в Roblox Studio.
 
 ### День 8 — все проекты
-Для Godot, Unreal, LibGDX и Roblox добавлены материалы State, Observer, Object Pool, dot/cross/интерполяции, профилирования, core loop и баланса. Исходники и инструкции находятся в `scenes/Day8*.cs`, `PaperPractice/Source/PaperPractice/Day08Patterns.h`, `CoinQuest/core/src/main/kotlin/ru/practice/coinquest/Day8*.kt`, `RobloxQuest/src/ReplicatedStorage/Day08/` и `docs/day08/`.
+Для Godot, Unreal, LibGDX и Roblox добавлены материалы State, Observer, Object Pool, dot/cross/интерполяции, профилирования, core loop и баланса. Исходники и инструкции находятся в `scenes/Day8*.cs`, `PaperPractice/Source/PaperPractice/Day08Patterns.h`, `CoinQuest/core/src/main/kotlin/ru/practice/coinquest/day08/Day8*.kt`, `RobloxQuest/src/ReplicatedStorage/Day08/` и `docs/day08/`.
 
 ### День 9 — сети и Git
-Добавлены учебные материалы по authoritative server, RemoteEvent/RemoteFunction, RPC/репликации, веткам Git, merge/rebase, Git LFS и .gitignore в `docs/day09/`. Страница day-09 на сайте сейчас недоступна (404), поэтому это подготовленный материал, а не утверждение о пройденном runtime-тесте.
+Добавлены учебные материалы по authoritative server, RemoteEvent/RemoteFunction, RPC/репликации, веткам Git, merge/rebase, Git LFS и .gitignore в `docs/day09/`. Страница day-09 доступна на сайте. В репозитории добавлены сетевые заготовки для всех четырёх проектов, но runtime-тест с двумя клиентами требует запуска соответствующего редактора.
 
 ### День 10 — защита
-Добавлены чек-листы сборки, clean-machine проверки, демо, вопросов по коду, Git-истории и журналу в `docs/day10/` и `docs/defense/`. Скриншоты, видео и логи нужно получить локальным запуском.
+Подготовлена одна презентация на 10–15 минут с запуском проекта на экране. Чек-листы сборки, вопросы по коду, Git-история и журнал находятся в `docs/day10/` и `docs/defense/`. Скриншоты, видео и логи нужно получить локальным запуском.
 
 ## Запуск
 
 - Godot: открыть корневой `project.godot` в Godot .NET и нажать F6/F5.
-- LibGDX: `cd CoinQuest && gradlew.bat lwjgl3:run`.
+- LibGDX: `cd CoinQuest && .\gradlew.bat lwjgl3:run`.
 - Roblox: открыть `RobloxQuest/RobloxQuest.rbxl` в Roblox Studio.
 - Unreal: открыть `PaperPractice/PaperPractice.uproject` в Unreal Engine 5.9.
 
-Подробные ограничения и расхождения: [docs/audit.md](docs/audit.md). Журнал локальной проверки: [docs/defense/journal.md](docs/defense/journal.md). Runtime и сборки считаются подтверждёнными только после записи результата в журнал.
+Задания: [день 8](docs/day08/README.md), [день 9](docs/day09/README.md), [день 10](docs/day10/README.md). Подробные ограничения и расхождения: [docs/audit.md](docs/audit.md). Журнал локальной проверки: [docs/defense/journal.md](docs/defense/journal.md). Runtime и сборки считаются подтверждёнными только после записи результата в журнал.

@@ -1,4 +1,4 @@
-# RobloxQuest — дни 6–8
+# RobloxQuest — дни 6–9
 
 Проект Roblox Studio + Luau с серверной логикой и RemoteEvent.
 
@@ -12,7 +12,11 @@
 
 ## День 8
 
-Добавлены core loop и баланс, State/Observer/Object Pool, MathUtils и Profiler в `src/ReplicatedStorage/Day08/`, а также Day08Controller и описание в `docs/day08/`. Модули подготовлены для подключения к Studio; FPS, F7 и DataStore считаются подтверждёнными только после локальной записи в журнал.
+Добавлены core loop и баланс, State/Observer/Object Pool, MathUtils и Profiler в `src/ReplicatedStorage/Day08/`, а также Day08Controller и описание в `docs/day08/`. Модули подготовлены для подключения к Studio; FPS, F7 и DataStore считаются подтверждёнными только после локальной записи в журнал. Полное задание находится в [docs/day08](../docs/day08/README.md).
+
+## День 9
+
+`src/ServerScriptService/Day09Network.server.lua` и `src/StarterPlayerScripts/Day09Network.client.lua` показывают серверную проверку RemoteEvent и RemoteFunction. Проверяйте их через Server & Clients. Полное задание находится в [docs/day09](../docs/day09/README.md).
 
 ## Запуск
 

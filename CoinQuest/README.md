@@ -11,13 +11,17 @@
 
 ## День 8
 
-Добавлены `Day8Patterns.kt` (State, Observer, Object Pool), `Day8Math.kt` (dot, cross, lerp, smoothStep), `Day8Profiler.kt` и `Day8Balance.kt` (DPS/TTK). Эти модули предназначены для подключения к gameplay и объяснения на защите; локальный Gradle/runtime тест ещё нужно записать в журнал.
+Добавлены `Day8Patterns.kt` (State, Observer, Object Pool), `Day8Math.kt` (dot, cross, lerp, smoothStep), `Day8Profiler.kt` и `Day8Balance.kt` (DPS/TTK). Эти модули предназначены для подключения к gameplay и объяснения на защите; локальный Gradle/runtime тест ещё нужно записать в журнал. Полное задание находится в [docs/day08](../docs/day08/README.md).
+
+## День 9
+
+`Day9Networking.kt` содержит проверку серверных запросов движения и ограничение частоты. Полное задание находится в [docs/day09](../docs/day09/README.md).
 
 ## Запуск
 
 ```powershell
-.gradlew.bat lwjgl3:run
-.gradlew.bat lwjgl3:jar
+.\gradlew.bat lwjgl3:run
+.\gradlew.bat lwjgl3:jar
 ```
 
 Управление: A/D или стрелки — движение, Space/W/Up — прыжок, Esc — пауза, R — рестарт, F3 — физика.

@@ -1,4 +1,4 @@
-# PaperPractice — дни 3, 4 и материалы дня 8
+# PaperPractice — дни 3, 4, 8 и 9
 
 2D-платформер на Unreal Engine 5.9, C++ и Paper2D.
 
@@ -12,7 +12,11 @@
 
 ## День 8
 
-`Source/PaperPractice/Day08Patterns.h` содержит переносимые заготовки State, Observer, Object Pool, dot/cross/lerp и измерения профайлера. `Day08.md` описывает core loop, баланс и план проверки. Компоненты добавлены отдельно, чтобы не ломать существующую карту.
+`Source/PaperPractice/Day08Patterns.h` содержит переносимые заготовки State, Observer, Object Pool, dot/cross/lerp и измерения профайлера. `Day08.md` описывает core loop, баланс и план проверки. Компоненты добавлены отдельно, чтобы не ломать существующую карту. Полное задание находится в [документации дня 8](../docs/day08/README.md).
+
+## День 9
+
+Материалы по Replication и RPC находятся в [docs/day09](docs/day09/unreal.md). Проверка выполняется в PIE с двумя клиентами.
 
 ## Запуск
 
